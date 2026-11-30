@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Website</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #111827;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: #38bdf8;
+    color: #0b1120;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #7dd3fc;
+}
+
+.card {
+    background: #172033;
+    padding: 30px;
+    width: 350px;
+    max-width: 90%;
+    margin: 30px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(56,189,248,0.08);
+}
+
+.card h2 {
+    text-align: center;
+    color: #38bdf8;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+}
+
+.card .btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    color: #cbd5e1;
+}
+
+.switch span {
+    color: #38bdf8;
+    cursor: pointer;
+}
+
+#dashboard {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NOVA</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Welcome to NOVA</h1>
+    <p>Create your account and explore my website.</p>
+    <button class="btn" onclick="showRegister()">
+        Get Started
+    </button>
+</section>
+
+<div class="card" id="registerBox">
+    <h2>Create Account</h2>
+
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password">
+
+    <button class="btn" onclick="register()">Register</button>
+
+    <p class="switch">
+        Already have an account?
+        <span onclick="showLogin()">Login</span>
+    </p>
+</div>
+
+<div class="card hidden" id="loginBox">
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button class="btn" onclick="login()">Login</button>
+
+    <p class="switch">
+        Don't have an account?
+        <span onclick="showRegister()">Register</span>
+    </p>
+</div>
+
+<div id="dashboard" class="hidden">
+    <h1 style="color:#38bdf8">Dashboard</h1>
+    <h2 id="welcome"></h2>
+    <p>You have successfully logged in.</p>
+
+    <button class="btn" onclick="logout()">Logout</button>
+</div>
+
+<section id="about" style="text-align:center;padding:40px;">
+    <h2>About NOVA</h2>
+    <p>A simple website created using HTML, CSS and JavaScript.</p>
+</section>
+
+<footer>
+    © 2026 NOVA Website
+</footer>
+
+<script>
+
+function showRegister() {
+    document.getElementById("registerBox").classList.remove("hidden");
+    document.getElementById("loginBox").classList.add("hidden");
+}
+
+function showLogin() {
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function register() {
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim();
+    let password = document.getElementById("regPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    // Demo only: save data in browser storage.
+    // Never store real passwords this way.
+    localStorage.setItem("demoName", name);
+    localStorage.setItem("demoEmail", email);
+    localStorage.setItem("demoPassword", password);
+
+    alert("Registration successful!");
+
+    showLogin();
+}
+
+function login() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+
+    let savedEmail = localStorage.getItem("demoEmail");
+    let savedPassword = localStorage.getItem("demoPassword");
+    let savedName = localStorage.getItem("demoName");
+
+    if (email === savedEmail && password === savedPassword
+        && savedEmail !== null) {
+
+        document.getElementById("registerBox").classList.add("hidden");
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+
+        document.getElementById("welcome").innerText =
+            "Welcome, " + savedName + "!";
+
+    } else {
+        alert("Incorrect email or password!");
+    }
+}
+
+function logout() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+
+    document.getElementById("loginEmail").value = "";
+    document.getElementById("loginPassword").value = "";
+}
+
+</script>
+
+</body>
+</html>
